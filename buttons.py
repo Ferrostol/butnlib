@@ -97,31 +97,6 @@ class BaseButton(ABC):
         return btn
 
 
-class ButtonWork(BaseButton):
-    def __init__(
-            self,
-            work_def,
-            **kwargs
-    ):
-        super().__init__(**kwargs)
-        self.work_def = work_def
-
-    def get_keys(self, *args):
-        if self.can_back:
-            back = copy.copy(BackButton)
-            back.keys_search = f"{self.keys_search}{razdelitel}{back.key}"
-            back.prev_button = self
-            back.update_children_button()
-            return [back]
-        return []
-
-    def update_children_button(self):
-        pass
-
-
-
-
-
 # Неисполняемые кнопки
 class ButtonCustoms(BaseButton):
     def __init__(
@@ -175,5 +150,36 @@ class ButtonFixed(BaseButton):
             btn.update_children_button()
 
 
+# Исполняемые кнопки
+class ButtonWork(BaseButton):
+    def __init__(
+            self,
+            work_def,
+            **kwargs
+    ):
+        super().__init__(**kwargs)
+        self.work_def = work_def
+
+    def get_keys(self, *args):
+        if self.can_back:
+            back = copy.copy(BackButton)
+            back.keys_search = f"{self.keys_search}{razdelitel}{back.key}"
+            back.prev_button = self
+            back.update_children_button()
+            return [back]
+        return []
+
+    def update_children_button(self):
+        pass
+
+
+class ButtonWorkCustoms(ButtonCustoms, ButtonWork):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+
+class ButtonWorkFixed(ButtonFixed, ButtonWork):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
 
 BackButton = ButtonFixed(key='back', caption='Назад')
